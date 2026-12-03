@@ -1,69 +1,229 @@
-import React from 'react'
+
+import React, { useState, useContext } from 'react'
 import Logo from "../assets/Vastra.png"
-import { IoEyeOutline } from "react-icons/io5";
-import { IoEyeOffOutline } from "react-icons/io5";
+import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5"
 import axios from 'axios'
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom'
-import { useContext } from 'react'
 import { authDataContext } from '../context/AuthContext'
 import { adminDataContext } from '../context/AdminContext'
-import { toast } from 'react-toastify';
-
+import { toast } from 'react-toastify'
 
 function Login() {
-    let { setAdminData } = useContext(adminDataContext)
-    let [show,setShow]=useState(false)
-    let [email,setEmail]=useState("")
-    let [password,setPassword]=useState("")
-    let navigate = useNavigate()  
-    let {serverUrl} = useContext(authDataContext)
-    const [loading,setLoading] = useState(false)
+  const { setAdminData } = useContext(adminDataContext)
 
-    const  AdminLogin=async (e) => {
-        e.preventDefault()
-        setLoading(true)
-        try {
-            const result = await axios.post( serverUrl + "/api/auth/adminLogin" , {
-                email, password
-            }, { withCredentials: true })
-            console.log(result.data)
-            if(result.data) {
-                toast.success("AdminLogin Successfully")
-                setAdminData({ email })
-                navigate("/")
-            }
-        } catch (error) {
-            console.log(error)
-            toast.error("AdminLogin Failed")
-        }finally{
-            setLoading(false)
-        }
+  const [show, setShow] = useState(false)
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [loading, setLoading] = useState(false)
+
+  const navigate = useNavigate()
+  const { serverUrl } = useContext(authDataContext)
+
+  const AdminLogin = async (e) => {
+    e.preventDefault()
+    setLoading(true)
+
+    try {
+      const result = await axios.post(
+        `${serverUrl}/api/auth/adminLogin`,
+        { email, password },
+        { withCredentials: true }
+      )
+
+      console.log(result.data)
+
+      if (result.data) {
+        toast.success("AdminLogin Successfully")
+        setAdminData({ email })
+        navigate("/")
+      }
+    } catch (error) {
+      console.log(error)
+      toast.error("AdminLogin Failed")
+    } finally {
+      setLoading(false)
     }
+  }
 
-    return (
-        <div className='w-[100vw] h-[100vh] bg-gradient-to-l from-[#ffffff] to-[#bfd9f3] text-[black] flex flex-col items-center justify-start'>
-            <div className='w-[100%] h-[80px] flex items-center justify-start px-[30px] gap-[0px] cursor-pointer'>
-                <img className='w-[70px]' src={Logo} />
-                <h1 className='text-[22px] font-sans text-[#1A1A1A]'>astra</h1>
-            </div>
-            <div className='w-[100%] h-[100px] flex items-center justify-center flex-col gap-[0px]'>
-                <span className='text-[25px] font-semibold text-[#d97706]'>Registration Page</span>
-                <span className='text-[16px]'>wellcome to vastra , Apply to Admin Login</span>
-            </div>
-            <div className='max-w-[600px] w-[90%] h-[400px] bg-[#00000025] border-[1px] border-[#d97706] backdrop:blur-2xl rounded-lg shadow-lg flex items-center justify-center'>
-                <form action="" onSubmit={AdminLogin} className='w-[90%] h-[90%] flex flex-col items-center justify-start gap-[20px]'>
-                    <div className='w-[90%] h-[400px] flex flex-col items-center justify-center gap-[15px] relative'>
-                        <input type="email" className='w-[100%] h-[50px] border-[2px] border-[#d97706] backdrop-blur-sm rounded-lg shadow-lg bg-transparent placeholder-[#d97706] px-[20px] font-semibold' placeholder='Email' required onChange={(e)=>setEmail(e.target.value)} value={email}/>
-                        <input type={show?"text":"password"} className='w-[100%] h-[50px] border-[2px] border-[#d97706] backdrop-blur-sm rounded-lg shadow-lg bg-transparent placeholder-[#d97706] px-[20px] font-semibold' placeholder='Password' required onChange={(e)=>setPassword(e.target.value)} value={password}/>
-                        {show && <IoEyeOutline className='w-[20px] bottom-[50%] h-[20px] text-[#d97706] cursor-pointer absolute right-[5%]'onClick={()=>setShow(prev => !prev)}/>}
-                        {!show && <IoEyeOffOutline className='w-[20px] h-[20px] bottom-[50%] cursor-pointer text-[#d97706] absolute right-[5%]' onClick={()=>setShow(prev => !prev)}/>}
-                        <button className='w-[100%] h-[50px] bg-[#F59E0B] hover:bg-[#d99706] rounded-lg flex flex-col items-center justify-center mt-[20px] text-[17px] font-semibold cursor-pointer'>Login</button>
-                    </div>
-                </form>
-            </div>
+  return (
+    <main className="flex min-h-screen w-full bg-[#FAF9F6] text-[#182B32]">
+
+      {/* Left Visual Section */}
+      <section className="relative hidden w-1/2 overflow-hidden bg-[#182B32] lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(183,123,84,0.20),transparent_55%)]" />
+
+        <div className="relative z-10 flex items-center gap-2">
+          <img
+            src={Logo}
+            alt="Vastra"
+            className="w-[42px] object-contain"
+          />
+
+          <span className="font-serif text-[30px] tracking-[0.04em] text-[#FAF9F6]">
+            astra
+          </span>
         </div>
-    )
+
+        <div className="relative z-10 max-w-[500px]">
+          <p className="mb-5 text-[10px] font-semibold tracking-[0.3em] text-[#D5A17C]">
+            THE VASTRA EXPERIENCE
+          </p>
+
+          <h1 className="font-serif text-[48px] leading-[1.2] text-[#FAF9F6] xl:text-[60px]">
+            Elegance in every detail.
+          </h1>
+
+          <p className="mt-6 max-w-[390px] text-[13px] leading-7 text-[#FAF9F6]/55">
+            A dedicated space to manage your collections, oversee orders
+            and shape the Vastra shopping experience.
+          </p>
+
+          <div className="mt-10 h-px w-[75px] bg-[#B77B54]" />
+        </div>
+
+        <div className="relative z-10 flex items-center justify-between">
+          <p className="text-[9px] tracking-[0.2em] text-[#FAF9F6]/35">
+            PREMIUM FASHION MANAGEMENT
+          </p>
+
+          <p className="text-[9px] tracking-[0.2em] text-[#D5A17C]">
+            EST. VASTRA
+          </p>
+        </div>
+
+      </section>
+
+      {/* Right Login Section */}
+      <section className="flex min-h-screen w-full flex-col lg:w-1/2">
+
+        {/* Header */}
+        <div className="flex h-[80px] items-center justify-between border-b border-[#182B32]/10 px-6 sm:px-10 lg:justify-end lg:border-0 lg:px-12">
+
+          <div className="flex items-center gap-1 lg:hidden">
+            <img
+              src={Logo}
+              alt="Vastra"
+              className="w-[34px] object-contain"
+            />
+            <span className="font-serif text-[25px] tracking-wide">
+              astra
+            </span>
+          </div>
+
+          <span className="text-[9px] font-medium tracking-[0.2em] text-[#182B32]/45">
+            ADMINISTRATION PORTAL
+          </span>
+        </div>
+
+        {/* Form */}
+        <div className="flex flex-1 items-center justify-center px-6 py-12 sm:px-12">
+
+          <div className="w-full max-w-[420px]">
+
+            <div className="mb-10">
+              <p className="mb-4 text-[10px] font-semibold tracking-[0.25em] text-[#B77B54]">
+                WELCOME BACK
+              </p>
+
+              <h2 className="font-serif text-[38px] leading-tight text-[#182B32] sm:text-[44px]">
+                Admin Login
+              </h2>
+
+              <p className="mt-3 text-[12px] leading-6 text-[#182B32]/50">
+                Sign in to access your Vastra management workspace.
+              </p>
+            </div>
+
+            <form onSubmit={AdminLogin} className="flex flex-col gap-6">
+
+              {/* Email */}
+              <div>
+                <label className="mb-3 block text-[10px] font-semibold tracking-[0.16em] text-[#182B32]/75">
+                  EMAIL ADDRESS
+                </label>
+
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  className="h-[52px] w-full border border-[#182B32]/15 bg-white px-4 text-[13px] text-[#182B32] outline-none transition-all duration-300 placeholder:text-[#182B32]/35 focus:border-[#B77B54] focus:ring-2 focus:ring-[#B77B54]/10"
+                  required
+                  autoComplete="username"
+                  onChange={(e) => setEmail(e.target.value)}
+                  value={email}
+                />
+              </div>
+
+              {/* Password */}
+              <div>
+                <label className="mb-3 block text-[10px] font-semibold tracking-[0.16em] text-[#182B32]/75">
+                  PASSWORD
+                </label>
+
+                <div className="relative">
+                  <input
+                    type={show ? "text" : "password"}
+                    placeholder="Enter your password"
+                    className="h-[52px] w-full border border-[#182B32]/15 bg-white px-4 pr-12 text-[13px] text-[#182B32] outline-none transition-all duration-300 placeholder:text-[#182B32]/35 focus:border-[#B77B54] focus:ring-2 focus:ring-[#B77B54]/10"
+                    required
+                    autoComplete="current-password"
+                    onChange={(e) => setPassword(e.target.value)}
+                    value={password}
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => setShow(prev => !prev)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#182B32]/50 transition-colors hover:text-[#B77B54]"
+                    aria-label={show ? "Hide password" : "Show password"}
+                  >
+                    {show
+                      ? <IoEyeOutline size={20} />
+                      : <IoEyeOffOutline size={20} />
+                    }
+                  </button>
+                </div>
+              </div>
+
+              {/* Submit */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="mt-3 flex h-[54px] w-full items-center justify-center bg-[#182B32] text-[10px] font-semibold tracking-[0.22em] text-[#FAF9F6] transition-all duration-300 hover:bg-[#B77B54] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {loading ? "SIGNING IN..." : "SIGN IN TO DASHBOARD"}
+              </button>
+
+            </form>
+
+            <div className="mt-9 flex items-center gap-3">
+              <div className="h-px flex-1 bg-[#182B32]/10" />
+              <span className="text-[9px] tracking-[0.15em] text-[#182B32]/35">
+                VASTRA ADMIN
+              </span>
+              <div className="h-px flex-1 bg-[#182B32]/10" />
+            </div>
+
+            <p className="mt-6 text-center text-[10px] leading-5 text-[#182B32]/40">
+              Authorized administrators only.
+              <br />
+              Secure access to your store management panel.
+            </p>
+
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="border-t border-[#182B32]/10 px-6 py-5 text-center">
+          <p className="text-[9px] tracking-[0.16em] text-[#182B32]/35">
+            © VASTRA — PREMIUM FASHION MANAGEMENT
+          </p>
+        </div>
+
+      </section>
+
+    </main>
+  )
 }
 
 export default Login
