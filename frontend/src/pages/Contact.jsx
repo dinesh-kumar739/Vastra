@@ -1,33 +1,133 @@
-import React from 'react'
-import Title from '../component/Title'
-import contact from "../assets/contact.jpg"
-import NewLetterBox from '../component/NewLetterBox'
+
+import React from "react";
+import Title from "../component/Title";
+import contact from "../assets/contact.png";
+import NewLetterBox from "../component/NewLetterBox";
+import { FaArrowRight } from "react-icons/fa";
+
 function Contact() {
   return (
-    <div className='w-[99vw] min-h-[100vh] flex items-center justify-center flex-col bg-gradient-to-l from-[#ffffff] to-[#bfd9f3] gap-[50px] pt-[80px]'>
-      <Title text1={"CONTACT"} text2={"US"}/>
-      <div className='w-[100%] flex items-center justify-center flex-col lg:flex-row'>
-        <div className='lg:w-[50%] w-[100%] flex items-center justify-center'>
-          <img src={contact} alt="" className='lg:w-[70%] w-[80%] shadow-md shadow-black rounded-[30px]'/>
-        </div>
-        <div className='lg:w-[50%] w-[80%] flex items-start justify-center gap-[20px] flex-col mt-[20px] lg:mt-[0px]'>
-          <p className='lg:w-[80%] w-[100%] text-[#F59E0B] font-bold lg:text-[18px] text-[15px]'>Our Store</p>
-          <p className='lg:w-[80%] w-[100%] text-[black] md:text-[16px] text-[13px]'>
-            <p>7890 random station</p>
-            <p>Indore city, madhya pradesh, India </p>
+    <main className="bg-[#FAF9F6] pt-[68px]">
+
+      {/* Hero */}
+      <section className="max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-14 pt-14 pb-12">
+        <div className="text-center max-w-2xl mx-auto">
+          <p className="text-[10px] tracking-[0.35em] text-[#B77B54] mb-5">
+            WE WOULD LOVE TO HEAR FROM YOU
           </p>
-          <p className='lg:w-[80%] w-[100%] text-[black] md:text-[16px] text-[13px]'>
-            <p>tel: +91 9876543210</p>
-            <p>Email: admin@vastra.com</p>
+
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-[#182B32] leading-tight">
+            Let's Start a
+            <span className="block italic text-[#B77B54]">
+              Conversation.
+            </span>
+          </h1>
+
+          <p className="text-sm text-[#777D7B] leading-7 mt-6">
+            Every great experience begins with a conversation.
+            Whether you have a question about our collection or
+            simply want to connect, we are here to listen.
           </p>
-          <p className='lg:w-[80%] w-[100%] text-[15px] text-[#F59E0B] lg:text-[18px] mt-[10px] font-bold'>Career at Vastra</p>
-          <p className='lg:w-[80%] w-[100%] text-[black] md:text-[16px] text-[13px]'>Learn more about our teams and job openings</p>
-          <button className='px-[30px] py-[20px] flex items-center justify-center text-[white] bg-[#F59E0B] border active:bg-slate-600 rounded-md'>Explore Jobs</button>
         </div>
-      </div>
-      <NewLetterBox/>
-    </div>
-  )
+      </section>
+
+      {/* Contact Image */}
+      <section className="max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-14">
+        <div className="relative w-full h-[280px] sm:h-[400px] lg:h-[520px] overflow-hidden bg-[#E9E2D6] group">
+
+          <img
+            src={contact}
+            alt="Vastra luxury fashion atelier workspace"
+            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-[1.03]"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-[#182B32]/60 via-transparent to-transparent" />
+
+          <div className="absolute bottom-8 left-7 sm:bottom-12 sm:left-12">
+            <p className="text-[10px] tracking-[0.3em] text-[#E9E2D6] mb-3">
+              THE VASTRA EXPERIENCE
+            </p>
+
+            <h2 className="font-serif text-3xl sm:text-4xl text-white">
+              Style begins with you.
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Information */}
+      <section className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-14 py-20 md:py-28">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-20">
+
+          <div>
+            <p className="text-[10px] tracking-[0.3em] text-[#B77B54] mb-5">
+              GET IN TOUCH
+            </p>
+
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#182B32] leading-snug">
+              We're here to make your experience better.
+            </h2>
+
+            <p className="text-sm text-[#777D7B] leading-8 mt-6">
+              Have questions about a product, your shopping
+              experience, or something else? We value every
+              conversation and look forward to hearing from you.
+            </p>
+          </div>
+
+          <div className="flex flex-col justify-center gap-8">
+
+            <div className="border-b border-[#E5E0D7] pb-7">
+              <p className="text-[10px] tracking-[0.25em] text-[#B77B54] mb-3">
+                CUSTOMER EXPERIENCE
+              </p>
+
+              <h3 className="font-serif text-xl text-[#182B32]">
+                Here for your journey
+              </h3>
+
+              <p className="text-sm text-[#777D7B] leading-7 mt-3">
+                Your experience matters to us. We aim to make
+                discovering and shopping with Vastra simple
+                and enjoyable.
+              </p>
+            </div>
+
+            <div className="border-b border-[#E5E0D7] pb-7">
+              <p className="text-[10px] tracking-[0.25em] text-[#B77B54] mb-3">
+                OUR COLLECTION
+              </p>
+
+              <h3 className="font-serif text-xl text-[#182B32]">
+                Discover your style
+              </h3>
+
+              <p className="text-sm text-[#777D7B] leading-7 mt-3">
+                Explore thoughtfully presented styles and
+                find pieces that complement your wardrobe.
+              </p>
+            </div>
+
+            <a
+              href="/collection"
+              className="inline-flex items-center gap-4 text-xs tracking-[0.2em] text-[#182B32] font-semibold hover:text-[#B77B54] transition-colors w-fit"
+            >
+              EXPLORE COLLECTION
+              <FaArrowRight />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section className="bg-[#182B32]">
+        <div className="max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-14 py-16 md:py-20">
+          <NewLetterBox />
+        </div>
+      </section>
+
+    </main>
+  );
 }
 
-export default Contact
+export default Contact;

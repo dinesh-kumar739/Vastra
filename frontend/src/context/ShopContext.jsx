@@ -1,138 +1,208 @@
-import React, {createContext, useContext, useEffect, useState } from 'react'
+
+import React, { createContext, useContext, useEffect, useState } from 'react'
 import { authDataContext } from './AuthContext'
 import axios from 'axios'
 import { userDataContext } from './UserContext'
 
 export const shopDataContext = createContext()
-function ShopContext({children}) {
-    
-    let [products,setProducts] = useState([])
-    let {serverUrl} = useContext(authDataContext)
-    let {userData} = useContext(userDataContext)
-    let [search,setSearch]=useState('')
-    let [cartItem,setCartItem]=useState({})
-    let [showSearch,setShowSearch]=useState(false)
-    let currency = "₹";
-    let delivery_fee = 40;
 
+function ShopContext({ children }) {
+
+    const [products, setProducts] = useState([])
+    const { serverUrl } = useContext(authDataContext)
+    const { userData } = useContext(userDataContext)
+
+    const [search, setSearch] = useState('')
+    const [cartItem, setCartItem] = useState({})
+    const [showSearch, setShowSearch] = useState(false)
+
+    const currency = "₹"
+    const delivery_fee = 40
+
+    // Fetch Products
     const getProducts = async () => {
         try {
-            let result = await axios.get(serverUrl + "/api/product/list")
-            console.log(result.data)
-            setProducts(result.data)
+            const result = await axios.get(serverUrl + "/api/product/list")
+
+            console.log("Products API Response:", result.data)
+
+            const responseData = result.data
+
+            const productList = Array.isArray(responseData)
+                ? responseData
+                : Array.isArray(responseData.products)
+                    ? responseData.products
+                    : Array.isArray(responseData.data)
+                        ? responseData.data
+                        : []
+
+            setProducts(productList)
+
+            if (productList.length === 0) {
+                console.log("No products found in API response.")
+            }
+
         } catch (error) {
-            console.log(error)
+            console.log("Products Fetch Error:", error)
+            setProducts([])
         }
     }
 
-    
-    const addtoCart = async (itemId,size) => {
-        if(!size){
-            console.log("select product size")
-            return ;
+    // Add To Cart
+    const addtoCart = async (itemId, size) => {
+
+        if (!size) {
+            console.log("Select product size")
+            return
         }
 
-        let cartData=structuredClone(cartItem);
+        let cartData = structuredClone(cartItem)
 
-        if(cartData[itemId]){
-            if(cartData[itemId][size]){
-                cartData[itemId][size] +=1;
-            }else{
-                cartData[itemId][size]=1;
+        if (cartData[itemId]) {
+            if (cartData[itemId][size]) {
+                cartData[itemId][size] += 1
+            } else {
+                cartData[itemId][size] = 1
             }
-        }else{
-            cartData[itemId]={};
-            cartData[itemId][size]=1;
+        } else {
+            cartData[itemId] = {}
+            cartData[itemId][size] = 1
         }
-        setCartItem(cartData);
-        if(userData){
+
+        setCartItem(cartData)
+
+        if (userData) {
             try {
-                let result = await axios.post(serverUrl + '/api/cart/add',{itemId,size},{withCredentials:true})
+                const result = await axios.post(
+                    serverUrl + '/api/cart/add',
+                    { itemId, size },
+                    { withCredentials: true }
+                )
+
                 console.log(result.data)
-                // setLoading(false)
+
             } catch (error) {
                 console.log(error)
-                // toast.error(error.message)
-                // setLoading(false)
             }
         }
     }
 
+    // Get User Cart
     const getUserCart = async () => {
         try {
-            const result = await axios.post(serverUrl + "/api/cart/get",{},{withCredentials:true})
+            const result = await axios.post(
+                serverUrl + "/api/cart/get",
+                {},
+                { withCredentials: true }
+            )
+
             setCartItem(result.data)
+
         } catch (error) {
-            console.log(error)
-            // toast.error(error.message)
+            console.log("User Cart Error:", error)
         }
     }
 
-    const getCartCount = ()=>{
-        let totalCount=0;
-        for(const items in cartItem){
-            for(const item in cartItem[items]){
+    // Cart Count
+    const getCartCount = () => {
+        let totalCount = 0
+
+        for (const items in cartItem) {
+            for (const item in cartItem[items]) {
                 try {
-                    if(cartItem[items][item]>0){
+                    if (cartItem[items][item] > 0) {
                         totalCount += cartItem[items][item]
                     }
                 } catch (error) {
-                    
+                    console.log(error)
                 }
             }
         }
+
         return totalCount
     }
 
+    // Cart Amount
     const getCartAmount = () => {
-        let totalAmount=0;
-        for(const items in cartItem){
-            let itemInfo = products.find((product)=>product._id === items);
-            for(const item in cartItem[items]){
+        let totalAmount = 0
+
+        for (const items in cartItem) {
+            const itemInfo = products.find(
+                (product) => product._id === items
+            )
+
+            for (const item in cartItem[items]) {
                 try {
-                    if(cartItem[items][item]>0){
-                        totalAmount += itemInfo.price * cartItem[items][item]; 
+                    if (cartItem[items][item] > 0 && itemInfo) {
+                        totalAmount += itemInfo.price * cartItem[items][item]
                     }
                 } catch (error) {
-                    
+                    console.log(error)
                 }
             }
         }
-        return totalAmount;
+
+        return totalAmount
     }
 
-    const updateQuantity = async (itemId,size,quantity) => {
-        let cartData=structuredClone(cartItem);
-        cartData[itemId][size]=quantity
+    // Update Cart Quantity
+    const updateQuantity = async (itemId, size, quantity) => {
+
+        let cartData = structuredClone(cartItem)
+
+        if (!cartData[itemId]) return
+
+        cartData[itemId][size] = quantity
         setCartItem(cartData)
 
-        if(userData){
+        if (userData) {
             try {
-                await axios.post(serverUrl + "/api/cart/update",{itemId,size,quantity},{withCredentials:true})
+                await axios.post(
+                    serverUrl + "/api/cart/update",
+                    { itemId, size, quantity },
+                    { withCredentials: true }
+                )
+
             } catch (error) {
                 console.log(error)
             }
         }
     }
 
-    useEffect(()=>{
+    // Fetch Products
+    useEffect(() => {
         getProducts()
-    },[])
+    }, [serverUrl])
 
-    useEffect(()=>{
-        getUserCart()
-    },[])
-    
-    let value = {
-        products,currency,delivery_fee,getProducts,search,setSearch,showSearch,setShowSearch,cartItem,addtoCart,getCartCount,setCartItem,updateQuantity,getCartAmount
+    // Fetch Cart Only For Logged In User
+    useEffect(() => {
+        if (userData) {
+            getUserCart()
+        }
+    }, [userData, serverUrl])
+
+    const value = {
+        products,
+        currency,
+        delivery_fee,
+        getProducts,
+        search,
+        setSearch,
+        showSearch,
+        setShowSearch,
+        cartItem,
+        addtoCart,
+        getCartCount,
+        setCartItem,
+        updateQuantity,
+        getCartAmount
     }
+
     return (
-    <div>
         <shopDataContext.Provider value={value}>
             {children}
         </shopDataContext.Provider>
-    </div>
-  )
+    )
 }
 
 export default ShopContext

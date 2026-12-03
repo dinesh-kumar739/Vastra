@@ -1,35 +1,51 @@
-import React, { useContext, useEffect, useState } from 'react'
-import { shopDataContext } from '../context/ShopContext'
-import Title from './Title'
-import Card from './Card'
+import React, { useContext, useEffect, useState } from "react";
+import { shopDataContext } from "../context/ShopContext";
+import Title from "./Title";
+import Card from "./Card";
 
-function RelatedProduct({category,subCategory,currentProductId}) {
-    let {products} = useContext(shopDataContext)
-    let [related,setRelated] = useState([])
+function RelatedProduct({ category, subCategory, currentProductId }) {
+  const { products } = useContext(shopDataContext);
+  const [related, setRelated] = useState([]);
 
-    useEffect(()=>{
-        if(products.length>0){
-            let productsCopy=products.slice()
-            productsCopy=productsCopy.filter((item)=>category===item.category)
-            productsCopy=productsCopy.filter((item)=>subCategory === item.subCategory)
-            productsCopy=productsCopy.filter((item)=>currentProductId !== item._id)
-            setRelated(productsCopy.slice(0,4))
-        }
-    },[products,category,subCategory,currentProductId])
+  useEffect(() => {
+    if (products?.length > 0) {
+      const relatedProducts = products.filter(
+        (item) =>
+          item.category === category &&
+          item.subCategory === subCategory &&
+          item._id !== currentProductId
+      );
+
+      setRelated(relatedProducts.slice(0, 4));
+    } else {
+      setRelated([]);
+    }
+  }, [products, category, subCategory, currentProductId]);
+
+  if (!related.length) return null;
+
   return (
-    <div className='my-[130px] md:my-[40px] md:px-[60px]'>
-        <div className='ml-[20px] lg:ml-[80px]'>
-            <Title text1={"RELATED"} text2={"PRODUCTS"}/>
-        </div>
-        <div className='w-[100vw] mt-[30px] flex items-center justify-center flex-wrap gap-[50px]'>
-            {
-                related.map((item,index)=>(
-                    <Card key={index} id={item._id} name={item.name} price={item.price} image={item.image1}/>
-                ))
-            }
-        </div>
-    </div>
-  )
+    <section className="w-full py-16 md:py-20 px-5 md:px-10 lg:px-16">
+      <div className="mb-10">
+        <Title text1="YOU MAY ALSO" text2="LIKE" align="left" />
+        <p className="mt-3 text-sm text-[#6B7475] tracking-wide">
+          Discover more pieces selected for your style.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 sm:gap-x-7 gap-y-8">
+        {related.map((item) => (
+          <Card
+            key={item._id}
+            id={item._id}
+            name={item.name}
+            price={item.price}
+            image={item.image1}
+          />
+        ))}
+      </div>
+    </section>
+  );
 }
 
-export default RelatedProduct
+export default RelatedProduct;

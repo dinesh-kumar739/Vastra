@@ -2,7 +2,7 @@ import React from 'react'
 import { createContext } from 'react'
 export const authDataContext=createContext()
 function AuthContext({children}) {
-    let serverUrl="https://vastra-backend-sosr.onrender.com"
+    let serverUrl="http://localhost:5000"
     let value={
         serverUrl
     }
@@ -14,3 +14,4 @@ function AuthContext({children}) {
 }
 
 export default AuthContext
+

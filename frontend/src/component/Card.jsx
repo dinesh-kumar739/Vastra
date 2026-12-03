@@ -1,17 +1,44 @@
-import React, { useContext } from 'react'
-import { shopDataContext } from '../context/ShopContext'
-import { useNavigate } from 'react-router-dom'
+import React, { useContext } from "react";
+import { shopDataContext } from "../context/ShopContext";
+import { useNavigate } from "react-router-dom";
 
-function Card({name,image,id,price}) {
-    let {currency} = useContext(shopDataContext)
-    let navigate = useNavigate()
+function Card({ name, image, id, price }) {
+  const { currency } = useContext(shopDataContext);
+  const navigate = useNavigate();
+
   return (
-    <div className='w-[300px] max-w-[90%] h-[400px] bg-[#3b4147d3] backdrop:blur-lg rounded-lg border-[2px] hover:border-[#F59E0B] hover:scale-[102%] flex items-start justify-start flex-col p-[10px] cursor-pointer border-[1px] border-[#80808049]' onClick={()=>navigate(`/productdetail/${id}`)}>
-        <img src={image} alt="" className='w-[100%] h-[80%] rounded-sm object-cover'/>
-        <div className='text-[#F59E0B] hover:text-[#D97706] text-[18px] py-[10px]'>{name}</div>
-        <div className='text-[#D97706] text-[14px]'>{currency}{price}</div>
-    </div>
-  )
+    <article
+      onClick={() => navigate(`/productdetail/${id}`)}
+      className="group w-full max-w-[290px] cursor-pointer"
+    >
+      <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#E9E2D6]">
+        <img
+          src={image}
+          alt={name}
+          loading="lazy"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+
+        <div className="absolute inset-0 bg-[#182B32]/0 group-hover:bg-[#182B32]/10 transition-colors duration-500" />
+
+        <div className="absolute bottom-4 left-4 right-4 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+          <div className="w-full py-3 text-center bg-[#182B32] text-[#FAF9F6] text-xs tracking-[0.2em] uppercase">
+            View Product
+          </div>
+        </div>
+      </div>
+
+      <div className="pt-4 pb-2">
+        <h3 className="text-[#252525] text-sm sm:text-base font-medium tracking-wide line-clamp-1">
+          {name}
+        </h3>
+
+        <p className="mt-2 text-[#B77B54] text-sm font-semibold tracking-wider">
+          {currency}{price}
+        </p>
+      </div>
+    </article>
+  );
 }
 
-export default Card
+export default Card;
