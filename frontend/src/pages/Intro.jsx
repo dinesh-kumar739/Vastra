@@ -1,7 +1,7 @@
 
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import Logo from "../assets/Vastra-Logo.png";
+import Logo from "../assets/vastra-Logo.png";
 import heroImage from "../assets/intro hero.png";
 import aboutImage from "../assets/about (2).png";
 
