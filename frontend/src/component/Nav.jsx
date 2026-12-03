@@ -3,7 +3,7 @@ import React, { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-import logo from "../assets/vastra-Logo.png";
+import logo from "../assets/vastra-logo.png";
 
 import { userDataContext } from "../context/UserContext";
 import { authDataContext } from "../context/AuthContext";
