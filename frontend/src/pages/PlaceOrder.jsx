@@ -500,100 +500,109 @@ function PlaceOrder() {
                 </button>
               </div>
 
-              {/* Razorpay Test Card Details */}
-              {method === "razorpay" && (
-                <div className="mt-5 border border-[#D8D2C8] bg-[#FAF9F6] p-5 sm:p-6">
+              
+{/* Razorpay Indian Test Card Details */}
+{method === "razorpay" && (
+  <div className="mt-5 border border-[#D8D2C8] bg-[#FAF9F6] p-5 sm:p-6">
 
-                  <div className="flex items-center justify-between gap-3">
-                    <h3 className="font-serif text-lg text-[#182B32]">
-                      Test Payment Details
-                    </h3>
+    <div className="flex items-center justify-between gap-3">
+      <h3 className="font-serif text-lg text-[#182B32]">
+        Test Payment Details
+      </h3>
 
-                    <span className="bg-[#E9E2D6] px-3 py-1 text-[9px] tracking-widest text-[#182B32]">
-                      TEST MODE
-                    </span>
-                  </div>
+      <span className="bg-[#E9E2D6] px-3 py-1 text-[9px] tracking-widest text-[#182B32]">
+        TEST MODE
+      </span>
+    </div>
 
-                  <p className="mt-2 text-xs leading-5 text-[#777D7B]">
-                    Use these sample details to try a Razorpay test card payment.
-                  </p>
+    <p className="mt-2 text-xs leading-5 text-[#777D7B]">
+      Use these Indian domestic test card details to try a Razorpay test payment.
+    </p>
 
-                  <div className="mt-5 space-y-4 text-sm">
+    <div className="mt-5 space-y-4 text-sm">
 
-                    {/* Card Number */}
-                    <div>
-                      <p className="text-[10px] tracking-widest text-[#858D89]">
-                        CARD NUMBER
-                      </p>
+      {/* Card Number */}
+      <div>
+        <p className="text-[10px] tracking-widest text-[#858D89]">
+          INDIAN TEST CARD NUMBER
+        </p>
 
-                      <div className="mt-1 flex items-center justify-between gap-2">
-                        <span className="font-medium tracking-wider text-[#182B32]">
-                          4111 1111 1111 1111
-                        </span>
+        <div className="mt-1 flex items-center justify-between gap-2">
+          <span className="font-medium tracking-wider text-[#182B32]">
+            5267 3181 8797 5449
+          </span>
 
-                        <button
-                          type="button"
-                          onClick={() => copyToClipboard("4111111111111111")}
-                          className="text-xs text-[#B77B54] hover:underline"
-                        >
-                          Copy
-                        </button>
-                      </div>
-                    </div>
+          <button
+            type="button"
+            onClick={() => copyToClipboard("5267318187975449")}
+            className="text-xs text-[#B77B54] hover:underline"
+          >
+            Copy
+          </button>
+        </div>
+      </div>
 
-                    {/* Expiry and CVV */}
-                    <div className="grid grid-cols-2 gap-5">
-                      <div>
-                        <p className="text-[10px] tracking-widest text-[#858D89]">
-                          EXPIRY
-                        </p>
+      {/* Expiry and CVV */}
+      <div className="grid grid-cols-2 gap-5">
+        <div>
+          <p className="text-[10px] tracking-widest text-[#858D89]">
+            EXPIRY
+          </p>
+          <p className="mt-1 font-medium text-[#182B32]">
+            12/30
+          </p>
+        </div>
 
-                        <p className="mt-1 font-medium text-[#182B32]">
-                          12/30
-                        </p>
-                      </div>
+        <div>
+          <p className="text-[10px] tracking-widest text-[#858D89]">
+            CVV
+          </p>
 
-                      <div>
-                        <p className="text-[10px] tracking-widest text-[#858D89]">
-                          CVV
-                        </p>
+          <div className="mt-1 flex items-center gap-2">
+            <span className="font-medium text-[#182B32]">
+              123
+            </span>
 
-                        <div className="mt-1 flex items-center gap-2">
-                          <span className="font-medium text-[#182B32]">
-                            123
-                          </span>
+            <button
+              type="button"
+              onClick={() => copyToClipboard("123")}
+              className="text-xs text-[#B77B54] hover:underline"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
 
-                          <button
-                            type="button"
-                            onClick={() => copyToClipboard("123")}
-                            className="text-xs text-[#B77B54] hover:underline"
-                          >
-                            Copy
-                          </button>
-                        </div>
-                      </div>
-                    </div>
+      {/* Cardholder */}
+      <div>
+        <p className="text-[10px] tracking-widest text-[#858D89]">
+          CARDHOLDER NAME
+        </p>
+        <p className="mt-1 font-medium text-[#182B32]">
+          Test User
+        </p>
+      </div>
 
-                    {/* Cardholder */}
-                    <div>
-                      <p className="text-[10px] tracking-widest text-[#858D89]">
-                        CARDHOLDER NAME
-                      </p>
+      {/* OTP */}
+      <div>
+        <p className="text-[10px] tracking-widest text-[#858D89]">
+          TEST OTP
+        </p>
+        <p className="mt-1 font-medium text-[#182B32]">
+          123456
+        </p>
+      </div>
+    </div>
 
-                      <p className="mt-1 font-medium text-[#182B32]">
-                        Test User
-                      </p>
-                    </div>
-                  </div>
+    <p className="mt-5 border-t border-[#E5E0D7] pt-4 text-[10px] leading-5 text-[#858D89]">
+      For Razorpay Test Mode only. Test card availability depends on
+      your account's supported payment methods and test configuration.
+      Never use real card details for testing.
+    </p>
+  </div>
+)}
 
-                  <p className="mt-5 border-t border-[#E5E0D7] pt-4 text-[10px] leading-5 text-[#858D89]">
-                    For testing only. These sample details work only when
-                    your Razorpay integration is configured with matching
-                    Test Mode credentials. Use the OTP specified by Razorpay
-                    for your test flow if requested.
-                  </p>
-                </div>
-              )}
             </div>
 
             {/* Place Order */}
