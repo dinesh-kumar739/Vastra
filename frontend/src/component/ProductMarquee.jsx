@@ -11,12 +11,15 @@ function ProductMarquee() {
     return null;
   }
 
+  // Show only first 10 products
+  const featuredProducts = products.slice(0, 10);
+
   const ProductItems = ({ duplicate = false }) => (
     <div
       className="flex shrink-0 items-center gap-7 sm:gap-10 md:gap-14 pr-7 sm:pr-10 md:pr-14"
       aria-hidden={duplicate}
     >
-      {products.map((item, index) => (
+      {featuredProducts.map((item, index) => (
         <button
           key={`${duplicate ? "duplicate" : "original"}-${item._id || index}`}
           type="button"
@@ -27,7 +30,6 @@ function ProductMarquee() {
         >
           {/* Product Image */}
           <div className="relative h-[115px] w-[115px] overflow-hidden rounded-full border border-[#D8D2C8] bg-[#E9E2D6] sm:h-[140px] sm:w-[140px] md:h-[155px] md:w-[155px]">
-
             {item.image1 ? (
               <img
                 src={item.image1}
@@ -65,7 +67,6 @@ function ProductMarquee() {
 
       {/* Section Heading */}
       <div className="mb-10 px-5 text-center sm:mb-12">
-
         <div className="mb-3 flex items-center justify-center gap-3">
           <span className="h-px w-7 bg-[#B77B54]" />
 
@@ -110,7 +111,7 @@ function ProductMarquee() {
 
       <style>{`
         .vastra-marquee-track {
-          animation: vastraMarquee 35s linear infinite;
+          animation: vastraMarquee 70s linear infinite;
           will-change: transform;
         }
 
